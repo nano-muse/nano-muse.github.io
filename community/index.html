@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <script>
+      // Language and theme before first paint: the language is the saved choice, else the
+      // browser's; the theme is light unless dark was chosen here. Without this script both
+      // languages stay visible, one under the other, and the page is light.
+      (function () {
+        try {
+          var d = document.documentElement;
+          var s = localStorage.getItem("nm-lang");
+          var l = s ? (s === "zh" ? "zh" : "en") : (/^zh/i.test(navigator.language || "") ? "zh" : "en");
+          d.setAttribute("data-lang", l);
+          d.lang = l === "zh" ? "zh-CN" : "en";
+          // Light unless this visitor chose dark: the page is not darkened by the system's setting.
+          d.setAttribute("data-theme", localStorage.getItem("nm-theme") === "dark" ? "dark" : "light");
+        } catch (e) {}
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-en="Community | nanoMuse" data-zh="开源讨论社区 | nanoMuse">Community | nanoMuse</title>
+    <meta name="description" content="Follow nanoMuse and join the community on WeChat, Xiaohongshu, Feishu and Discord." />
+    <meta property="og:title" content="nanoMuse Community" />
+    <meta property="og:description" content="Follow nanoMuse and join the community on WeChat, Xiaohongshu, Feishu and Discord." />
+    <meta property="og:image" content="https://nanomuse.cn/assets/social-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://nanomuse.cn/community/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="../assets/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+    <link rel="canonical" href="https://nanomuse.cn/community/" />
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="../community.css" />
+  </head>
+  <body>
+    <header class="bar">
+      <a class="brand" href="../" aria-label="nanoMuse">
+        <img src="../assets/mark.svg" alt="" width="24" height="24" />
+        <span>nanoMuse</span>
+      </a>
+      <nav aria-label="Site">
+        <a href="../docs/"><i class="en">Docs</i><i class="zh">文档</i></a>
+        <a href="../research/"><i class="en">Research</i><i class="zh">研究</i></a>
+        <a class="community-current" href="./" aria-current="page"><i class="en">Community</i><i class="zh">社区</i></a>
+        <a href="../#download"><i class="en">Download</i><i class="zh">下载</i></a>
+        <a class="stars" id="stars" aria-label="nanoMuse on GitHub" href="https://github.com/nano-muse/nanoMuse" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 16.9l-5.3 2.8 1.1-5.9-4.3-4.1 5.9-.8z" /></svg>
+          <span>GitHub</span>
+          <span class="n"></span>
+        </a>
+        <button class="switch" id="lang" type="button" aria-label="Switch language"><i class="en">中文</i><i class="zh">EN</i></button>
+        <button class="switch" id="theme" type="button" aria-label="Switch between light and dark">
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" /></svg>
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" /></svg>
+        </button>
+      </nav>
+    </header>
+
+    <main class="community-page">
+      <header class="community-hero">
+        <p class="community-eyebrow">nanoMuse</p>
+        <h1><i class="en">Join the nanoMuse community</i><i class="zh">加入 nanoMuse 开源讨论社区</i></h1>
+        <p><i class="en">Share what you use it for, discuss development, and explore personal agent research.</i><i class="zh">聊使用体验、开发问题，也聊个人智能体研究。</i></p>
+      </header>
+
+      <section id="social" aria-labelledby="social-heading">
+        <h2 id="social-heading"><i class="en">Follow nanoMuse</i><i class="zh">关注动态</i></h2>
+        <div class="social-grid">
+          <a class="social-profile" href="https://x.com/nanoMuse_Agent" rel="noopener noreferrer"><span class="social-mark" aria-hidden="true"><span class="community-logo" aria-hidden="true"><img class="logo-light" src="../assets/community/icons/x.svg" width="26" height="26" alt="" /><img class="logo-dark" src="../assets/community/icons/x-dark.svg" width="26" height="26" alt="" /></span></span><span><strong>X</strong><small>@nanoMuse_Agent</small></span><span aria-hidden="true">↗</span></a>
+          <a class="social-profile" href="https://www.xiaohongshu.com/user/profile/64a55d07000000002a03469e" rel="noopener noreferrer"><span class="social-mark" aria-hidden="true"><img class="community-logo" src="../assets/community/icons/xiaohongshu.svg" width="34" height="34" alt="" /></span><span><strong><i class="en">Xiaohongshu</i><i class="zh">小红书</i></strong><small><i class="en">View our profile</i><i class="zh">查看 nanoMuse 主页</i></small></span><span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+
+      <section id="groups" aria-labelledby="groups-heading">
+        <h2 id="groups-heading"><i class="en">Join a discussion group</i><i class="zh">加入开源讨论社区</i></h2>
+        <p class="group-intro"><i class="en">Choose the platform you use. Users, developers and researchers are all welcome.</i><i class="zh">选一个你常用的平台。欢迎使用者、开发者和研究者一起交流。</i></p>
+        <div class="group-grid">
+          <article class="group-card" id="wechat" aria-labelledby="wechat-heading">
+            <h3 id="wechat-heading"><img class="community-logo" src="../assets/community/icons/wechat.svg" width="22" height="22" alt="" /> <i class="en">WeChat</i><i class="zh">微信群</i></h3>
+            <p class="group-name">nanoMuse 开源讨论社区-1群</p>
+            <p class="join-instruction"><i class="en">Scan to add nanoMuse Assistant on WeChat. Include <strong>nanoMuse交流群</strong> in your request to join the group.</i><i class="zh">扫码添加 nanoMuse 小助手的微信，备注 <strong>nanoMuse交流群</strong>，由小助手邀请进群。</i></p>
+            <figure class="qr-card"><a href="../assets/community/wechat-assistant.png"><img src="../assets/community/wechat-assistant.png" width="792" height="1234" alt="nanoMuse Assistant WeChat QR code / nanoMuse 小助手微信二维码" /></a></figure>
+            <p class="qr-caption"><a href="../assets/community/wechat-assistant.png"><i class="en">View full-size QR image</i><i class="zh">查看二维码原图</i></a> · <i class="en">Save it to scan in WeChat.</i><i class="zh">可保存后在微信中识别。</i></p>
+            <a class="community-action" href="../assets/community/wechat-assistant.png" download="nanomuse-wechat.png"><i class="en">Save QR image</i><i class="zh">保存二维码</i> <span aria-hidden="true">↓</span></a>
+          </article>
+          <article class="group-card" id="feishu" aria-labelledby="feishu-heading">
+            <h3 id="feishu-heading"><img class="community-logo" src="../assets/community/icons/feishu.svg" width="22" height="22" alt="" /> <i class="en">Feishu</i><i class="zh">飞书群</i></h3>
+            <p class="group-name">nanoMuse 开源讨论社区</p>
+            <p class="join-instruction"><i class="en">Open the group invitation in Feishu, or scan the QR code below.</i><i class="zh">通过群邀请链接加入，或用飞书扫描下方二维码。</i></p>
+            <figure class="qr-card"><a href="../assets/community/feishu-group.png"><img src="../assets/community/feishu-group.png" width="1372" height="1456" alt="nanoMuse Feishu group QR code / nanoMuse 飞书群二维码" /></a></figure>
+            <p class="qr-caption"><a href="../assets/community/feishu-group.png"><i class="en">View full-size QR image</i><i class="zh">查看二维码原图</i></a></p>
+            <a class="community-action" href="https://applink.feishu.cn/client/chat/chatter/add_by_link?link_token=dd7n6b61-7a74-482d-b62c-abeed7baf4f3" rel="noopener noreferrer"><i class="en">Join on Feishu</i><i class="zh">加入飞书群</i> <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="group-card" id="xiaohongshu" aria-labelledby="xiaohongshu-heading">
+            <h3 id="xiaohongshu-heading"><img class="community-logo" src="../assets/community/icons/xiaohongshu.svg" width="22" height="22" alt="" /> <i class="en">Xiaohongshu group</i><i class="zh">小红书群</i></h3>
+            <p><i class="en">Open our Xiaohongshu profile and use the group link shown there.</i><i class="zh">进入 nanoMuse 小红书主页，通过主页展示的群链接加入。</i></p>
+            <a class="community-action" href="https://www.xiaohongshu.com/user/profile/64a55d07000000002a03469e" rel="noopener noreferrer"><i class="en">Open Xiaohongshu profile</i><i class="zh">前往小红书主页</i> <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="group-card" id="discord" aria-labelledby="discord-heading">
+            <h3 id="discord-heading"><img class="community-logo" src="../assets/community/icons/discord.svg" width="22" height="22" alt="" /> Discord</h3>
+            <p><i class="en">Join the nanoMuse Discord server through the invitation link.</i><i class="zh">通过邀请链接加入 nanoMuse 的 Discord 社区。</i></p>
+            <a class="community-action" href="https://discord.gg/bkTySmm28X" rel="noopener noreferrer"><i class="en">Join Discord</i><i class="zh">加入 Discord</i> <span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+      </section>
+
+      <section class="community-participate" aria-labelledby="participate-heading">
+        <h2 id="participate-heading"><i class="en">Discuss and contribute</i><i class="zh">交流与参与</i></h2>
+        <p><i class="en">Share experiences in the groups. Use GitHub Issues for bugs and feature requests, and Discussions for longer conversations.</i><i class="zh">群里可以交流使用经验；需要跟进的问题和功能建议，请发到 GitHub Issues，较长的讨论可以放在 Discussions。</i></p>
+        <nav aria-label="Contribute"><a href="https://github.com/nano-muse/nanoMuse/issues">GitHub Issues</a><a href="https://github.com/nano-muse/nanoMuse/discussions">Discussions</a><a href="https://github.com/nano-muse/nanoMuse/blob/main/CONTRIBUTING.md"><i class="en">Contributing guide</i><i class="zh">贡献指南</i></a></nav>
+      </section>
+    </main>
+    <footer class="community-footer">
+      <nav aria-label="Footer"><a href="../"><i class="en">Home</i><i class="zh">首页</i></a><a href="../docs/"><i class="en">Docs</i><i class="zh">文档</i></a><a href="../research/"><i class="en">Research</i><i class="zh">研究</i></a><a href="https://github.com/nano-muse/nanoMuse">GitHub</a></nav>
+      <p>nanoMuse · GPL-3.0-or-later</p>
+    </footer>
+    <script src="../site.js"></script>
+  </body>
+</html>
