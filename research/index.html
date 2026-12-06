@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <script>
+      // Language and theme before first paint: the language is the saved choice, else the
+      // browser's; the theme is light unless dark was chosen here. Without this script both
+      // languages stay visible, one under the other, and the page is light.
+      (function () {
+        try {
+          var d = document.documentElement;
+          var s = localStorage.getItem("nm-lang");
+          var l = s ? (s === "zh" ? "zh" : "en") : (/^zh/i.test(navigator.language || "") ? "zh" : "en");
+          d.setAttribute("data-lang", l);
+          d.lang = l === "zh" ? "zh-CN" : "en";
+          // Light unless this visitor chose dark: the page is not darkened by the system's setting.
+          d.setAttribute("data-theme", localStorage.getItem("nm-theme") === "dark" ? "dark" : "light");
+        } catch (e) {}
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-en="Research · nanoMuse Team" data-zh="研究 · nanoMuse Team">Research · nanoMuse Team</title>
+    <meta name="description" content="nanoMuse Team research on hybrid GUI and tool use, memory and long-horizon context, and recursive self improvement." />
+    <meta property="og:title" content="Research · nanoMuse Team" />
+    <meta property="og:description" content="Personal agent research from nanoMuse Team." />
+    <meta property="og:image" content="https://nanomuse.cn/assets/social-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://nanomuse.cn/research/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="../assets/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+    <link rel="canonical" href="https://nanomuse.cn/research/" />
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="../research.css" />
+  </head>
+  <body>
+    <header class="bar">
+      <a class="brand" href="../" aria-label="nanoMuse">
+        <img src="../assets/mark.svg" alt="" width="24" height="24" />
+        <span>nanoMuse</span>
+      </a>
+      <nav aria-label="Site">
+        <a href="../docs/"><i class="en">Docs</i><i class="zh">文档</i></a>
+        <a class="research-link" href="./" aria-current="page"><i class="en">Research</i><i class="zh">研究</i></a>
+        <a href="../#download"><i class="en">Download</i><i class="zh">下载</i></a>
+        <a class="stars" id="stars" aria-label="nanoMuse on GitHub" href="https://github.com/nano-muse/nanoMuse" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 16.9l-5.3 2.8 1.1-5.9-4.3-4.1 5.9-.8z" /></svg>
+          <span>GitHub</span>
+          <span class="n"></span>
+        </a>
+        <button class="switch" id="lang" type="button" aria-label="Switch language"><i class="en">中文</i><i class="zh">EN</i></button>
+        <button class="switch" id="theme" type="button" aria-label="Switch between light and dark">
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" /></svg>
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" /></svg>
+        </button>
+      </nav>
+    </header>
+
+    <main class="research-page">
+      <header class="research-hero">
+        <p class="research-label">nanoMuse Team</p>
+        <h1><i class="en">Personal agent research</i><i class="zh">个人智能体研究</i></h1>
+        <p class="research-lead"><i class="en">How can we build efficient personal agents that reliably handle complex tasks across applications and devices while continually learning from experience?</i><i class="zh">如何构建高效的个人智能体，可靠地完成跨应用、跨设备的复杂任务，并持续从经验中学习？</i></p>
+      </header>
+      <nav class="research-topics" aria-label="Research areas">
+        <a href="#hybrid">RQ1 · <i class="en">Hybrid GUI and Tool Use</i><i class="zh">GUI 与工具协同</i> <span aria-hidden="true">↓</span></a>
+        <a href="#memory">RQ2 · <i class="en">Memory and Long-horizon Context</i><i class="zh">记忆与长程上下文</i> <span aria-hidden="true">↓</span></a>
+        <a href="#self-improvement">RQ3 · <i class="en">Recursive Self Improvement</i><i class="zh">递归自我改进</i> <span aria-hidden="true">↓</span></a>
+        <a href="#foundation"><i class="en">Foundation</i><i class="zh">基础</i> <span aria-hidden="true">↓</span></a>
+      </nav>
+      <section class="research-group" id="hybrid" aria-labelledby="hybrid-heading">
+        <div class="research-group-heading"><h2 id="hybrid-heading"><span class="research-rq">RQ1</span> <i class="en">Hybrid GUI and Tool Use</i><i class="zh">GUI 与工具协同</i></h2><p><i class="en">How should an agent coordinate GUI actions, CLI commands and MCP tools?</i><i class="zh">智能体如何协同使用 GUI 操作、CLI 命令和 MCP 工具？</i></p></div>
+        <article class="research-work" id="mas-bench" aria-labelledby="mas-bench-title">
+          <div class="research-work-meta"><p>ACL 2026</p></div>
+          <div class="research-work-main">
+            <h3 id="mas-bench-title">MAS-Bench</h3>
+            <p class="research-paper-title">A Unified Benchmark for Shortcut-Augmented Hybrid Mobile GUI Agents</p>
+            <p class="research-description"><i class="en">Evaluates agents that combine GUI actions with APIs, deep links and reusable shortcuts, including shortcuts they generate themselves.</i><i class="zh">评测结合 GUI 操作、API、深链接和可复用捷径的智能体，也考察智能体自行生成捷径的能力。</i></p>
+            <div class="research-links"><a href="https://aclanthology.org/2026.acl-long.316/"><i class="en">Paper</i><i class="zh">论文</i> <span aria-hidden="true">↗</span></a><a href="https://pengxiang-zhao.github.io/MAS-Bench/"><i class="en">Project</i><i class="zh">项目</i> <span aria-hidden="true">↗</span></a></div>
+          </div>
+        </article>
+      </section>
+      <section class="research-group" id="memory" aria-labelledby="memory-heading">
+        <div class="research-group-heading"><h2 id="memory-heading"><span class="research-rq">RQ2</span> <i class="en">Memory and Long-horizon Context</i><i class="zh">记忆与长程上下文</i></h2><p><i class="en">How should an agent remember, compress and reuse context over long horizons?</i><i class="zh">智能体如何在长程任务中记忆、压缩和复用上下文？</i></p></div>
+        <article class="research-work" id="memgui-bench" aria-labelledby="memgui-bench-title">
+          <div class="research-work-meta"><p>ACM MM 2026</p></div>
+          <div class="research-work-main">
+            <h3 id="memgui-bench-title">MemGUI-Bench</h3>
+            <p class="research-paper-title">Benchmarking Memory of Mobile GUI Agents in Dynamic Environments</p>
+            <p class="research-description"><i class="en">Evaluates whether mobile GUI agents retain information across steps and apps, and improve through repeated attempts.</i><i class="zh">评测手机 GUI 智能体能否跨步骤、跨应用保留信息，并从多次尝试中学习。</i></p>
+            <div class="research-links"><a href="https://arxiv.org/abs/2602.06075"><i class="en">Paper</i><i class="zh">论文</i> <span aria-hidden="true">↗</span></a><a href="https://memgui-bench.github.io/"><i class="en">Project</i><i class="zh">项目</i> <span aria-hidden="true">↗</span></a><a href="https://github.com/lgy0404/MemGUI-Bench"><i class="en">Code</i><i class="zh">代码</i> <span aria-hidden="true">↗</span></a></div>
+          </div>
+        </article>
+        <article class="research-work" id="memgui-agent" aria-labelledby="memgui-agent-title">
+          <div class="research-work-meta"><p>arXiv 2026</p></div>
+          <div class="research-work-main">
+            <h3 id="memgui-agent-title">MemGUI-Agent</h3>
+            <p class="research-paper-title">An End-to-End Long-Horizon Mobile GUI Agent with Proactive Context Management</p>
+            <p class="research-description"><i class="en">Treats context management as an action, preserving task progress and UI facts during long mobile workflows.</i><i class="zh">把上下文管理作为智能体的动作，在长程手机任务中保留进度与界面信息。</i></p>
+            <div class="research-links"><a href="https://arxiv.org/abs/2606.19926"><i class="en">Paper</i><i class="zh">论文</i> <span aria-hidden="true">↗</span></a><a href="https://memgui-agent.github.io/"><i class="en">Project</i><i class="zh">项目</i> <span aria-hidden="true">↗</span></a><a href="https://github.com/kwai/MemGUI-Agent"><i class="en">Code</i><i class="zh">代码</i> <span aria-hidden="true">↗</span></a></div>
+          </div>
+        </article>
+      </section>
+      <section class="research-group" id="self-improvement" aria-labelledby="self-improvement-heading">
+        <div class="research-group-heading"><h2 id="self-improvement-heading"><span class="research-rq">RQ3</span> <i class="en">Recursive Self Improvement</i><i class="zh">递归自我改进</i></h2><p><i class="en">Can an agent improve from its own exploration and feedback, without human labels?</i><i class="zh">智能体能否通过自主探索和反馈改进，而无需人工标注？</i></p></div>
+        <article class="research-work" id="learnact" aria-labelledby="learnact-title">
+          <div class="research-work-meta"><p>ACL 2026</p></div>
+          <div class="research-work-main">
+            <h3 id="learnact-title">LearnAct</h3>
+            <p class="research-paper-title">Few-Shot Mobile GUI Agent with a Unified Demonstration Benchmark</p>
+            <p class="research-description"><i class="en">Extracts and retrieves knowledge from a few demonstrations to help mobile GUI agents carry out unfamiliar tasks.</i><i class="zh">从少量演示中提取和检索操作知识，帮助手机 GUI 智能体完成陌生任务。</i></p>
+            <div class="research-links"><a href="https://aclanthology.org/2026.findings-acl.1491/"><i class="en">Paper</i><i class="zh">论文</i> <span aria-hidden="true">↗</span></a><a href="https://lgy0404.github.io/LearnAct/"><i class="en">Project</i><i class="zh">项目</i> <span aria-hidden="true">↗</span></a><a href="https://github.com/lgy0404/LearnAct"><i class="en">Offline code</i><i class="zh">离线代码</i> <span aria-hidden="true">↗</span></a></div>
+          </div>
+        </article>
+        <article class="research-work" id="mobileforge" aria-labelledby="mobileforge-title">
+          <div class="research-work-meta"><p>AAAI 2027</p></div>
+          <div class="research-work-main">
+            <h3 id="mobileforge-title">MobileForge</h3>
+            <p class="research-paper-title">Annotation-Free Adaptation for Mobile GUI Agents with Hierarchical Feedback-Guided Policy Optimization</p>
+            <p class="research-description"><i class="en">Adapts mobile GUI agents through app interaction and hierarchical feedback, without manually annotated tasks or demonstrations.</i><i class="zh">通过真实应用交互和分层反馈适配手机 GUI 智能体，减少对人工任务与演示标注的依赖。</i></p>
+            <div class="research-links"><a href="https://arxiv.org/abs/2606.19930"><i class="en">Paper</i><i class="zh">论文</i> <span aria-hidden="true">↗</span></a><a href="https://mobile-forge.github.io/"><i class="en">Project</i><i class="zh">项目</i> <span aria-hidden="true">↗</span></a><a href="https://github.com/kwai/MobileForge"><i class="en">Code</i><i class="zh">代码</i> <span aria-hidden="true">↗</span></a></div>
+          </div>
+        </article>
+      </section>
+      <section class="research-group" id="foundation" aria-labelledby="foundation-heading">
+        <div class="research-group-heading"><h2 id="foundation-heading"><i class="en">Foundation</i><i class="zh">基础</i></h2></div>
+        <article class="research-work" id="nanomuse" aria-labelledby="nanomuse-title">
+          <div class="research-work-meta"><p>arXiv 2026</p></div>
+          <div class="research-work-main">
+            <h3 id="nanomuse-title">nanoMuse</h3>
+            <p class="research-paper-title">An Open-Source Personal Agent for Every Device You Own</p>
+            <p class="research-description"><i class="en">An open personal agent that connects conversation, memory and actions across a person’s devices.</i><i class="zh">将对话、记忆与跨设备操作连接起来的开源个人智能体。</i></p>
+            <div class="research-links"><a href="https://arxiv.org/abs/2610.08699"><i class="en">Paper</i><i class="zh">论文</i> <span aria-hidden="true">↗</span></a><a href="../"><i class="en">Project</i><i class="zh">项目</i> <span aria-hidden="true">↗</span></a><a href="https://github.com/nano-muse/nanoMuse"><i class="en">Code</i><i class="zh">代码</i> <span aria-hidden="true">↗</span></a></div>
+          </div>
+        </article>
+        <article class="research-work" id="phone-gui-survey" aria-labelledby="phone-gui-survey-title">
+          <div class="research-work-meta"><p>TMLR 2025</p></div>
+          <div class="research-work-main">
+            <h3 id="phone-gui-survey-title"><i class="en">Phone GUI agent survey</i><i class="zh">手机 GUI 智能体综述</i></h3>
+            <p class="research-paper-title">LLM-Powered GUI Agents in Phone Automation: Surveying Progress and Prospects</p>
+            <p class="research-description"><i class="en">Maps mobile GUI agent methods, datasets and benchmarks, with open questions about adaptation, deployment and security.</i><i class="zh">梳理手机 GUI 智能体的方法、数据与评测，讨论适配、部署和安全方面的开放问题。</i></p>
+            <div class="research-links"><a href="https://arxiv.org/abs/2504.19838"><i class="en">Paper</i><i class="zh">论文</i> <span aria-hidden="true">↗</span></a><a href="https://github.com/PhoneLLM/Awesome-LLM-Powered-Phone-GUI-Agents"><i class="en">Reading list</i><i class="zh">资料库</i> <span aria-hidden="true">↗</span></a></div>
+          </div>
+        </article>
+      </section>
+    </main>
+    <footer class="research-footer">
+      <nav aria-label="Footer">
+        <a href="../">nanoMuse</a>
+        <a href="./" aria-current="page"><i class="en">Research</i><i class="zh">研究</i></a>
+        <a href="../docs/"><i class="en">Docs</i><i class="zh">文档</i></a>
+        <a href="https://github.com/nano-muse">GitHub</a>
+        <a href="https://discord.gg/bkTySmm28X">Discord</a>
+      </nav>
+      <p>nanoMuse Team</p>
+    </footer>
+    <script src="../site.js"></script>
+  </body>
+</html>
