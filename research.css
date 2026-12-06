@@ -1,0 +1,71 @@
+/* Research uses the site's colours, typography and language controls. */
+.research-label {
+  margin: 0 0 0.6rem;
+  color: var(--link);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.research-overview h2 { font-size: 1.65rem; letter-spacing: -0.025em; }
+.research-intro { color: var(--muted); max-width: 40rem; }
+.research-directions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 1.6rem; }
+.research-direction { padding: 1.2rem; border: 1px solid var(--line); border-radius: 10px; }
+.research-direction h3 { font-size: 1.05rem; line-height: 1.4; }
+.research-direction h3 a { color: var(--fg); text-decoration: none; }
+.research-direction h3 a:hover { color: var(--link); }
+.research-direction > p:last-child { font-size: 0.82rem; line-height: 1.7; }
+.research-direction > p:last-child a { white-space: nowrap; }
+.research-foundation-link { font-size: 0.9rem; margin-top: 1.25rem; }
+.research-overview-footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 1.4rem; font-size: 0.9rem; }
+.research-all { font-weight: 600; }
+.research-page { max-width: 65rem; padding: calc(var(--bar) + 4.5rem) 24px 0; }
+.research-hero { max-width: 48rem; }
+.research-hero .research-label { font-size: 0.85rem; margin-bottom: 1.2rem; }
+.research-hero h1 { font-size: clamp(2.4rem, 5vw, 3.65rem); font-weight: 600; line-height: 1.12; letter-spacing: -0.045em; }
+.research-lead { margin-top: 1.6rem; font-size: 1.2rem; line-height: 1.65; max-width: 44rem; }
+.research-topics { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 3.25rem; padding: 1rem 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 0.86rem; }
+.research-topics a { text-decoration: none; color: var(--muted); }
+.research-topics a:hover { color: var(--link); }
+.research-topics a span { margin-left: 8px; color: var(--link); }
+.research-page .research-group { margin-top: 3.5rem; padding-top: 0; border-top: 0; }
+.research-group-heading { margin-bottom: 1.5rem; }
+.research-group-heading h2 { font-size: 1.35rem; letter-spacing: -0.02em; }
+.research-rq { color: var(--link); margin-right: 0.4rem; font-size: 0.82em; }
+.research-group-heading > p { margin-top: 0.6rem; color: var(--muted); font-size: 0.9rem; }
+.research-work { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 0 2rem; padding: 1.8rem 0; border-top: 1px solid var(--line); scroll-margin-top: calc(var(--bar) + 1.25rem); }
+.research-work-meta p { margin: 0; font-size: 0.78rem; line-height: 1.6; }
+.research-work-meta p:first-child { color: var(--link); font-weight: 500; }
+.research-work-meta p + p { margin-top: 0.4rem; color: var(--muted); }
+.research-work h3 { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.025em; }
+.research-paper-title { color: var(--muted); font-size: 0.88rem; line-height: 1.55; margin-top: 0.45rem; }
+.research-description { margin-top: 0.85rem; line-height: 1.7; font-size: 0.98rem; }
+.research-links { display: flex; flex-wrap: wrap; gap: 12px 22px; margin-top: 1rem; font-size: 0.85rem; }
+.research-links a { text-decoration: none; font-weight: 500; }
+.research-links a:hover { text-decoration: underline; }
+.research-links a span { font-size: 0.75rem; margin-left: 3px; }
+.research-footer { max-width: 65rem; padding-left: 24px; padding-right: 24px; }
+.research-page a:focus-visible, .research-overview a:focus-visible { outline: 2px solid var(--link); outline-offset: 5px; border-radius: 2px; }
+.bar nav a[aria-current="page"] { color: var(--link); }
+@media (max-width: 760px) {
+  .research-page { padding-top: calc(var(--bar) + 2.5rem); }
+  .research-group-heading { display: block; }
+  .research-group-heading > p { margin-top: 0.5rem; max-width: none; }
+  .research-work { grid-template-columns: 1fr; gap: 0.75rem; padding: 1.5rem 0; }
+  .research-work-meta { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+  .research-work-meta p + p { margin-top: 0; }
+  .research-work h3 { font-size: 1.35rem; }
+}
+@media (max-width: 640px) {
+  .bar nav a.research-link { display: inline; }
+  .research-directions { grid-template-columns: 1fr; }
+  .research-direction { padding: 1.1rem; }
+  .research-overview h2 { font-size: 1.45rem; }
+  .research-page { padding-left: 20px; padding-right: 20px; }
+  .research-lead { font-size: 1.05rem; }
+  .research-topics { margin-top: 2.5rem; gap: 10px 20px; }
+}
+@media (max-width: 440px) {
+  .bar { gap: 10px; }
+  .bar nav { gap: 10px; }
+  .bar nav .stars > span { display: none; }
+}

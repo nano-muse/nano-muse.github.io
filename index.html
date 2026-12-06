@@ -34,6 +34,7 @@
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
     <link rel="canonical" href="https://nanomuse.cn/" />
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="research.css" />
   </head>
   <body>
     <header class="bar">
@@ -44,9 +45,10 @@
       <nav aria-label="Site">
         <a href="docs/"><i class="en">Docs</i><i class="zh">文档</i></a>
         <a href="#film"><i class="en">Film</i><i class="zh">宣传片</i></a>
+        <a class="research-link" href="#research"><i class="en">Research</i><i class="zh">研究</i></a>
         <a href="#vision"><i class="en">Vision</i><i class="zh">愿景</i></a>
         <a href="#download"><i class="en">Download</i><i class="zh">下载</i></a>
-        <a class="stars" id="stars" href="https://github.com/nano-muse/nanoMuse" rel="noopener">
+        <a class="stars" id="stars" aria-label="nanoMuse on GitHub" href="https://github.com/nano-muse/nanoMuse" rel="noopener">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 16.9l-5.3 2.8 1.1-5.9-4.3-4.1 5.9-.8z" /></svg>
           <span>GitHub</span>
           <span class="n"></span>
@@ -148,6 +150,31 @@
         </div>
       </section>
 
+      <section id="research" class="research-overview" aria-labelledby="research-heading">
+        <p class="research-label">nanoMuse Team</p>
+        <h2 id="research-heading"><i class="en">Research</i><i class="zh">研究</i></h2>
+        <p class="research-intro"><i class="en">How can personal agents handle complex tasks across apps and devices, and keep learning from experience?</i><i class="zh">个人智能体如何完成跨应用、跨设备的复杂任务，并持续从经验中学习？</i></p>
+        <div class="research-directions">
+          <article class="research-direction">
+            <p class="research-label">RQ1</p>
+            <h3><a href="research/#hybrid"><i class="en">Hybrid GUI and Tool Use</i><i class="zh">GUI 与工具协同</i></a></h3>
+            <p><a href="research/#mas-bench">MAS-Bench</a></p>
+          </article>
+          <article class="research-direction">
+            <p class="research-label">RQ2</p>
+            <h3><a href="research/#memory"><i class="en">Memory and Long-horizon Context</i><i class="zh">记忆与长程上下文</i></a></h3>
+            <p><a href="research/#memgui-bench">MemGUI-Bench</a> · <a href="research/#memgui-agent">MemGUI-Agent</a></p>
+          </article>
+          <article class="research-direction">
+            <p class="research-label">RQ3</p>
+            <h3><a href="research/#self-improvement"><i class="en">Recursive Self Improvement</i><i class="zh">递归自我改进</i></a></h3>
+            <p><a href="research/#learnact">LearnAct</a> · <a href="research/#mobileforge">MobileForge</a></p>
+          </article>
+        </div>
+        <p class="research-foundation-link"><i class="en">Foundation</i><i class="zh">基础</i>: <a href="research/#nanomuse">nanoMuse</a> · <a href="research/#phone-gui-survey"><i class="en">Phone GUI agent survey</i><i class="zh">手机 GUI 智能体综述</i></a></p>
+        <p class="research-overview-footer"><a class="research-all" href="research/"><i class="en">Papers and projects</i><i class="zh">论文与项目</i> <span aria-hidden="true">→</span></a></p>
+      </section>
+
       <section id="download">
         <h2><i class="en">Download</i><i class="zh">下载</i></h2>
         <p class="meta">
@@ -207,33 +234,39 @@
 
       <section id="news">
         <h2><i class="en">News</i><i class="zh">动态</i></h2>
-        <!-- The same lines as the News section of the README: one sentence of about a line per
-             milestone, newest first. The lines are milestones and stay as written: a major
-             version (x.0.0) gets a new line, first in the list; a smaller release gets none. -->
+        <!-- Keep these entries aligned with the READMEs, newest first. -->
         <ul class="rows">
           <li>
+            <span class="k"><time datetime="2026-12-01">2026-12-01</time></span>
+            <span class="v"><i class="en">🎉 <a href="https://mobile-forge.github.io/">MobileForge</a>, our work on annotation-free adaptation of mobile GUI agents, was accepted to AAAI 2027!</i><i class="zh">🎉 我们的手机 GUI 智能体免标注适配工作 <a href="https://mobile-forge.github.io/">MobileForge</a> 获 AAAI 2027 录用！</i></span>
+          </li>
+          <li>
+            <span class="k"><time datetime="2026-11-28">2026-11-28</time></span>
+            <span class="v"><i class="en">🎤 We shared nanoMuse’s architecture and algorithms at <a href="https://seeconf.antgroup.com/">SEE Conf 2026</a> (<a href="https://github.com/antgroup/SEEConf/blob/main/2026/%E5%8D%93%E8%B6%8A%20AI%20%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/3.%E5%88%98%E5%B9%BF%E4%B9%89%EF%BC%9AnanoMuse-%20Personal%20Agent%20%E7%9A%84%E7%B3%BB%E7%BB%9F%E6%9E%B6%E6%9E%84%E4%B8%8E%E7%AE%97%E6%B3%95%E5%AE%9E%E8%B7%B5.pdf">slides</a>).</i><i class="zh">🎤 我们在 <a href="https://seeconf.antgroup.com/">SEE Conf 2026</a> 分享了 nanoMuse 的架构与算法（<a href="https://github.com/antgroup/SEEConf/blob/main/2026/%E5%8D%93%E8%B6%8A%20AI%20%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/3.%E5%88%98%E5%B9%BF%E4%B9%89%EF%BC%9AnanoMuse-%20Personal%20Agent%20%E7%9A%84%E7%B3%BB%E7%BB%9F%E6%9E%B6%E6%9E%84%E4%B8%8E%E7%AE%97%E6%B3%95%E5%AE%9E%E8%B7%B5.pdf">演讲资料</a>）。</i></span>
+          </li>
+          <li>
             <span class="k"><time datetime="2026-10-21">2026-10-21</time></span>
-            <span class="v"><i class="en">2,000 stars on GitHub and first on GitHub Trending's Swift list (<a href="https://trendshift.io/repositories/286894" rel="noopener">Trendshift</a>: third on October 20, first on October 21), twenty-six days after the first release. Thank you for every try, every report and every pull request; we keep going, a version every few days, and the <a href="docs/roadmap">roadmap</a> says what comes next.</i><i class="zh">GitHub 上 2000 个 star，并登上 GitHub Trending Swift 榜第一（<a href="https://trendshift.io/repositories/286894" rel="noopener">Trendshift</a> 的记录：10 月 20 日第三，10 月 21 日第一），距首发二十六天。谢谢每一次试用、每一个问题报告和每一个 pull request；我们会继续做下去：每隔几天一个版本，下一步做什么写在<a href="docs/zh/roadmap">路线图</a>里。</i></span>
+            <span class="v"><i class="en">⭐ 2,000 GitHub stars and #1 on GitHub Trending’s Swift list (<a href="https://trendshift.io/repositories/286894">Trendshift</a>).</i><i class="zh">⭐ GitHub 上 2,000 个 star，并登上 GitHub Trending Swift 榜第一（<a href="https://trendshift.io/repositories/286894">Trendshift</a>）。</i></span>
           </li>
           <li>
             <span class="k"><time datetime="2026-10-13">2026-10-13</time></span>
-            <span class="v"><i class="en">1,000 stars on GitHub, eighteen days after the first release.</i><i class="zh">GitHub 上 1000 个 star，距首发十八天。</i></span>
+            <span class="v"><i class="en">⭐ 1,000 stars on GitHub.</i><i class="zh">⭐ GitHub 上 1,000 个 star。</i></span>
           </li>
           <li>
             <span class="k"><time datetime="2026-10-09">2026-10-09</time></span>
-            <span class="v"><i class="en">Version <a href="https://github.com/nano-muse/nanoMuse/releases/tag/v1.0.0" rel="noopener">1.0.0 Keel</a> is out, for the phone, the desktop and the browser; it installs over the version before and keeps your data, and its release notes list every change.</i><i class="zh">版本 <a href="https://github.com/nano-muse/nanoMuse/releases/tag/v1.0.0" rel="noopener">1.0.0 Keel</a> 发布，手机、电脑和浏览器都有；装在上一版之上，数据保留，每一处改动都写在发布说明里。</i></span>
+            <span class="v"><i class="en">🚀 <a href="https://github.com/nano-muse/nanoMuse/releases/tag/v1.0.0">1.0.0 Keel</a> is out for phones, desktops and the web.</i><i class="zh">🚀 <a href="https://github.com/nano-muse/nanoMuse/releases/tag/v1.0.0">1.0.0 Keel</a> 发布，支持手机、桌面和网页。</i></span>
           </li>
           <li>
             <span class="k"><time datetime="2026-10-08">2026-10-08</time></span>
-            <span class="v"><i class="en">Our paper is on <a href="https://huggingface.co/papers/2610.08699" rel="noopener">Hugging Face Daily Papers</a>, ranked third on the list for October 8; questions and comments are welcome on the paper page.</i><i class="zh">我们的论文登上 <a href="https://huggingface.co/papers/2610.08699" rel="noopener">Hugging Face Daily Papers</a>，在 10 月 8 日的榜单上排第三；欢迎到论文页提问和留言。</i></span>
+            <span class="v"><i class="en">🤗 Featured as <a href="https://huggingface.co/papers/2610.08699">HF Daily Paper #2</a>.</i><i class="zh">🤗 入选 <a href="https://huggingface.co/papers/2610.08699">HF Daily Paper #2</a>。</i></span>
           </li>
           <li>
             <span class="k"><time datetime="2026-10-07">2026-10-07</time></span>
-            <span class="v"><i class="en">Our paper is available on <a href="https://arxiv.org/abs/2610.08699" rel="noopener">arXiv</a>: <em>nanoMuse: An Open-Source Personal Agent for Every Device You Own</em>, by Guangyi Liu, Yong Liu and Jiangning Zhang (Zhejiang University); the citation is in the README.</i><i class="zh">我们的论文已发布在 <a href="https://arxiv.org/abs/2610.08699" rel="noopener">arXiv</a>：《nanoMuse: An Open-Source Personal Agent for Every Device You Own》，作者 Guangyi Liu、Yong Liu、Jiangning Zhang（浙江大学）；引用格式见 README 末尾。</i></span>
+            <span class="v"><i class="en">📄 The <a href="https://arxiv.org/abs/2610.08699">nanoMuse paper</a> is on arXiv.</i><i class="zh">📄 <a href="https://arxiv.org/abs/2610.08699">nanoMuse 论文</a>发布于 arXiv。</i></span>
           </li>
           <li>
             <span class="k"><time datetime="2026-09-25">2026-09-25</time></span>
-            <span class="v"><i class="en">nanoMuse is released on GitHub under GPL-3.0-or-later: an Android app built on OpenMinis 1.13; the relay, the desktop app and the iPhone app came in the days after.</i><i class="zh">nanoMuse 以 GPL-3.0-or-later 发布在 GitHub：一个基于 OpenMinis 1.13 的 Android 应用；中继、电脑端和 iPhone 版在随后几天陆续到来。</i></span>
+            <span class="v"><i class="en">🎉 nanoMuse launched on Android under GPL-3.0-or-later.</i><i class="zh">🎉 nanoMuse Android 版开源发布，采用 GPL-3.0-or-later 许可证。</i></span>
           </li>
         </ul>
       </section>
@@ -246,6 +279,7 @@
         <a href="https://github.com/nano-muse/nanoMuse/releases" rel="noopener"><i class="en">Releases</i><i class="zh">发布</i></a>
         <a href="https://arxiv.org/abs/2610.08699" rel="noopener"><i class="en">Paper</i><i class="zh">论文</i></a>
         <a href="https://discord.gg/bkTySmm28X" rel="noopener">Discord</a>
+        <a href="research/"><i class="en">Research</i><i class="zh">研究</i></a>
         <a href="privacy/"><i class="en">Privacy</i><i class="zh">隐私</i></a>
         <a href="own-key/"><i class="en">Own key</i><i class="zh">自己的 key</i></a>
       </nav>
