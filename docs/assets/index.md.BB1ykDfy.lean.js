@@ -16,7 +16,7 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
         type: "video/mp4"
       })
     ], -1),
-    createStaticVNode("", 7)
+    createStaticVNode("", 9)
   ])]);
 }
 const index = /* @__PURE__ */ _export_sfc(_sfc_main, [["render", _sfc_render]]);
