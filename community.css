@@ -39,6 +39,9 @@ html[data-theme="dark"] .community-logo .logo-dark { display: block; }
 .qr-card img { width: auto; max-width: 100%; height: 100%; object-fit: contain; }
 .qr-card a { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
 .qr-caption { color: var(--muted); font-size: 0.78rem !important; }
+.wechat-assistant { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: 0.88rem; scroll-margin-top: calc(var(--bar) + 1rem); }
+.wechat-assistant summary { color: var(--link); cursor: pointer; }
+.wechat-assistant summary:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
 .community-action { display: inline-flex; gap: 8px; align-items: center; min-height: 42px; margin-top: 1rem; padding: 8px 14px; border: 1px solid var(--line); border-radius: 7px; font-size: 0.86rem; text-decoration: none; }
 .community-action:hover { border-color: var(--link); text-decoration: none; }
 .community-participate p { color: var(--muted); font-size: 0.92rem; }
