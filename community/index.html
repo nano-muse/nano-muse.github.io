@@ -82,18 +82,18 @@
           <article class="group-card" id="wechat" aria-labelledby="wechat-heading">
             <h3 id="wechat-heading"><img class="community-logo" src="../assets/community/icons/wechat.svg" width="22" height="22" alt="" /> <i class="en">WeChat</i><i class="zh">微信群</i></h3>
             <p class="group-name">nanoMuse 开源讨论社区-3群</p>
-            <div id="wechat-group-entry" data-expires-at="2026-12-20T00:00:00+08:00">
+            <div id="wechat-group-entry" data-expires-at="2026-12-23T00:00:00+08:00">
               <p class="join-instruction"><i class="en">Scan the group QR code in WeChat to join.</i><i class="zh">用微信扫描下方群二维码加入。</i></p>
-              <figure class="qr-card"><a href="../assets/community/wechat-group-20261213.png"><img src="../assets/community/wechat-group-20261213.png" width="665" height="1024" alt="nanoMuse WeChat group invitation QR code / nanoMuse 微信群二维码" /></a></figure>
-              <p class="qr-caption"><i class="en">Group QR code valid before December 20, Beijing time.</i><i class="zh">群二维码在北京时间 12 月 20 日前有效。</i></p>
-              <a class="community-action" href="../assets/community/wechat-group-20261213.png" download><i class="en">Save group QR code</i><i class="zh">保存群二维码</i> <span aria-hidden="true">↓</span></a>
+              <figure class="qr-card"><a href="../assets/community/wechat-group-20261216.png"><img src="../assets/community/wechat-group-20261216.png" width="1031" height="1495" alt="nanoMuse WeChat group 3 invitation / nanoMuse 开源讨论社区 3 群二维码" /></a></figure>
+              <p class="qr-caption"><i class="en">Group QR code valid before December 23, Beijing time.</i><i class="zh">群二维码在北京时间 12 月 23 日前有效。</i></p>
+              <a class="community-action" href="../assets/community/wechat-group-20261216.png" download><i class="en">Save group QR code</i><i class="zh">保存群二维码</i> <span aria-hidden="true">↓</span></a>
             </div>
-            <p id="wechat-group-expired" hidden><i class="en">The group QR code has expired. Contact nanoMuse Assistant to join.</i><i class="zh">群二维码已过期，可以联系 nanoMuse 小助手进群。</i></p>
+            <p id="wechat-group-expired" hidden><i class="en">The group QR code has expired. Add Guangyi Liu on WeChat to join.</i><i class="zh">群二维码已过期，请添加刘广义的微信申请入群。</i></p>
             <details class="wechat-assistant" id="wechat-assistant">
-              <summary><i class="en">Group full or code expired? Contact nanoMuse Assistant</i><i class="zh">群满或群码过期？联系 nanoMuse 小助手</i></summary>
-              <p><i class="en">Scan to add nanoMuse Assistant and include <strong>nanoMuse交流群</strong> in your friend request.</i><i class="zh">扫码添加 nanoMuse 小助手，备注 <strong>nanoMuse交流群</strong>。</i></p>
-              <figure class="qr-card"><a href="../assets/community/wechat-assistant.png"><img src="../assets/community/wechat-assistant.png" width="792" height="1234" loading="lazy" alt="nanoMuse Assistant WeChat QR code / nanoMuse 小助手微信二维码" /></a></figure>
-              <a class="community-action" href="../assets/community/wechat-assistant.png" download><i class="en">Save assistant QR code</i><i class="zh">保存小助手二维码</i> <span aria-hidden="true">↓</span></a>
+              <summary><i class="en">Group full or code expired? Contact Guangyi Liu</i><i class="zh">群满或群码过期？联系刘广义</i></summary>
+              <p><i class="en">Scan to add Guangyi Liu on WeChat and include <strong>nanoMuse交流群</strong> in your friend request.</i><i class="zh">扫码添加刘广义的微信，备注 <strong>nanoMuse交流群</strong>。</i></p>
+              <figure class="qr-card"><a href="../assets/community/wechat-guangyi-liu-20261216.png"><img src="../assets/community/wechat-guangyi-liu-20261216.png" width="490" height="490" loading="lazy" alt="Guangyi Liu’s WeChat QR code / 刘广义的微信二维码" /></a></figure>
+              <a class="community-action" href="../assets/community/wechat-guangyi-liu-20261216.png" download><i class="en">Save Guangyi Liu’s QR code</i><i class="zh">保存刘广义的微信二维码</i> <span aria-hidden="true">↓</span></a>
             </details>
           </article>
           <article class="group-card" id="feishu" aria-labelledby="feishu-heading">
@@ -131,11 +131,18 @@
     <script>
       const wechatGroup = document.getElementById("wechat-group-entry");
       const wechatAssistant = document.getElementById("wechat-assistant");
-      if (Date.now() >= Date.parse(wechatGroup.dataset.expiresAt)) {
+      const expiresAt = Date.parse(wechatGroup.dataset.expiresAt);
+      function checkGroupExpiry() {
+        const remaining = expiresAt - Date.now();
+        if (remaining > 0) {
+          window.setTimeout(checkGroupExpiry, Math.min(remaining, 86400000));
+          return;
+        }
         wechatGroup.hidden = true;
         document.getElementById("wechat-group-expired").hidden = false;
         wechatAssistant.open = true;
       }
+      checkGroupExpiry();
       function showWeChatAssistant() {
         if (location.hash === "#wechat-assistant") wechatAssistant.open = true;
       }
