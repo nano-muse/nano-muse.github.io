@@ -60,18 +60,20 @@
         <i class="zh">nanoMuse 免费、非营利；背后的模型是要花钱的，开发者为每个账号垫付了一笔起步额度（具体数字、邀请朋友加多少，以 App 里显示的为准）。用完之后，换成自己的 key 就能继续。下面先看你在哪（中国大陆用阿里云百炼，海外用 OpenRouter），再是其他 OpenAI 兼容服务商的通用填法。</i>
       </p>
       <div class="callout">
-        <i class="en">Nothing else changes: your sign-in, your invite code and your devices stay as they are; only the model provider is swapped. Once your own key is in use, nothing you say passes through nanoMuse Cloud.</i>
-        <i class="zh">其他都不变：登录、邀请码、多设备都照旧，只是换了模型服务商。用自己的 key 之后，你说的话不再经过 nanoMuse Cloud。</i>
+        <i class="en">Your sign-in, invite code and devices stay the same. With your own key or plan, the model request goes to your provider. While you are signed in, nanoMuse Cloud can still receive a <a href="../privacy/">record of the request and reply</a> and sync conversations according to your settings.</i>
+        <i class="zh">登录状态、邀请码和设备连接不变。使用自己的 key 或套餐时，模型请求发给所选服务商。保持登录时，nanoMuse Cloud 仍可能收到<a href="../privacy/">请求和回复的记录</a>，并按你的设置同步对话。</i>
       </div>
 
       <h2><i class="en">Where you are decides the provider</i><i class="zh">先看你在哪</i></h2>
-      <table>
-        <thead><tr><th></th><th><i class="en">Provider</i><i class="zh">服务商</i></th><th><i class="en">Chat model</i><i class="zh">对话模型</i></th><th><i class="en">Hands model</i><i class="zh">手的模型</i></th><th><i class="en">Base URL</i><i class="zh">地址</i></th></tr></thead>
-        <tbody>
-          <tr><td><i class="en">Mainland China</i><i class="zh">中国大陆</i></td><td><b><i class="en">Alibaba Cloud Bailian</i><i class="zh">阿里云百炼</i></b></td><td><code>deepseek-v4.1-flash</code></td><td><code>qwen3.8-27b</code></td><td><code>https://dashscope.aliyuncs.com/compatible-mode/v1</code></td></tr>
-          <tr><td><i class="en">Everywhere else</i><i class="zh">海外</i></td><td><b>OpenRouter</b></td><td><code>deepseek/deepseek-v4.1-flash</code></td><td><code>qwen/qwen3.8-27b</code></td><td><code>https://openrouter.ai/api/v1</code></td></tr>
-        </tbody>
-      </table>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th></th><th><i class="en">Provider</i><i class="zh">服务商</i></th><th><i class="en">Chat model</i><i class="zh">对话模型</i></th><th><i class="en">Hands model</i><i class="zh">手的模型</i></th><th><i class="en">Base URL</i><i class="zh">地址</i></th></tr></thead>
+          <tbody>
+            <tr><td><i class="en">Mainland China</i><i class="zh">中国大陆</i></td><td><b><i class="en">Alibaba Cloud Bailian</i><i class="zh">阿里云百炼</i></b></td><td><code>deepseek-v4.1-flash</code></td><td><code>qwen3.8-27b</code></td><td><code>https://dashscope.aliyuncs.com/compatible-mode/v1</code></td></tr>
+            <tr><td><i class="en">Everywhere else</i><i class="zh">海外</i></td><td><b>OpenRouter</b></td><td><code>deepseek/deepseek-v4.1-flash</code></td><td><code>qwen/qwen3.8-27b</code></td><td><code>https://openrouter.ai/api/v1</code></td></tr>
+          </tbody>
+        </table>
+      </div>
       <p>
         <i class="en">Bailian only signs up accounts with a mainland-China identity, and its international edition has neither model; OpenRouter is the easy way elsewhere: one account, one key, an international card, pay as you go. Both are presets in every client, the other one always a step away. Chat model and hands model are two rows on one page (<em>Settings → Models</em> on the phone and the desktop, <em>Connections</em> in the web console); they default to <code>deepseek-v4.1-flash</code> and <code>qwen3.8-27b</code> on the allowance, and the presets pick the same two under your key.</i>
         <i class="zh">百炼只给中国大陆身份注册，国际版也没有这两个模型；海外用 OpenRouter 省事：一个账号一把 key，国际信用卡，按量付费。两家在每个客户端里都是预设，想换另一家也只差一步。对话模型和手的模型是同一页上的两行（手机和桌面版：设置 → 模型；网页版：连接）；额度没用完时默认是 <code>deepseek-v4.1-flash</code> 和 <code>qwen3.8-27b</code>，换成自己的 key 之后预设也选这两个。</i>

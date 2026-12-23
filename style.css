@@ -211,6 +211,7 @@ footer nav a:hover { color: var(--fg); }
 }
 .doc .steps strong { display: block; }
 .doc .callout { margin-top: 1rem; padding: 0.6rem 1rem; border-left: 3px solid var(--line); color: var(--muted); }
+.doc .table-scroll { overflow-x: auto; }
 .doc table { width: 100%; border-collapse: collapse; margin-top: 0.8em; font-size: 0.95em; }
 .doc th, .doc td { text-align: left; padding: 0.5em 0.6em; border-bottom: 1px solid var(--line); vertical-align: top; }
 .doc th { color: var(--muted); font-weight: 600; }
